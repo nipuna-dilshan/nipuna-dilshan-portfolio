@@ -23,14 +23,6 @@ const EMAIL_ADDRESS = 'nipuna.dilshan.me@gmail.com';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ndilshan/';
 const GITHUB_URL = 'https://github.com/nipuna-dilshan';
 
-const FOOTER_NAV = [
-  { label: 'Home', href: '#home' },
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Process', href: '#process' },
-  { label: 'About', href: '#about' },
-];
-
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
 function LinkedInMark({ className = 'w-4 h-4' }) {
@@ -83,7 +75,7 @@ export default function ContactSection() {
       >
         {/* Subtle Bottom Ambient Glow */}
         <div
-          className="pointer-events-none absolute bottom-12 left-1/2 -translate-x-1/2 w-[34rem] h-56 rounded-full bg-[#F47745] opacity-[0.07] blur-[130px]"
+          className="pointer-events-none absolute bottom-12 left-1/2 -translate-x-1/2 w-136 h-56 rounded-full bg-[#F47745] opacity-[0.07] blur-[130px]"
           aria-hidden="true"
         />
 
@@ -298,47 +290,12 @@ export default function ContactSection() {
             </motion.article>
           </div>
 
-          {/* Minimal Editorial Footer */}
-          <footer className="pt-8 border-t border-[#22252C] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            {/* Brand Identity */}
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <a
-                  href="#home"
-                  className="font-display font-extrabold text-base tracking-tight text-white"
-                >
-                  NIPUNA<span className="text-[#F47745]">.</span>
-                </a>
-                <span className="text-[#3E434D]" aria-hidden="true">
-                  —
-                </span>
-                <span className="text-sm font-medium text-[#D0D3D9]">
-                  Nipuna Dilshan
-                </span>
-              </div>
-              <p className="text-xs text-[#6D7076] mt-1">
-                AI Solutions Engineer • Sri Lanka
-              </p>
-            </div>
-
-            {/* Section Links */}
-            <nav
-              aria-label="Footer Navigation"
-              className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#85878C]"
-            >
-              {FOOTER_NAV.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="hover:text-white transition-colors"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-
-            {/* Social Links & Copyright */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#85878C]">
+          {/* Minimal Copyright Footer */}
+          <footer className="pt-8 border-t border-[#22252C] flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4 text-xs text-[#85878C]">
+            <p>
+              © 2026 Nipuna Dilshan. All rights reserved.
+            </p>
+            <div className="flex items-center gap-5">
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
@@ -363,9 +320,6 @@ export default function ContactSection() {
               >
                 GitHub
               </a>
-              <span className="text-[#52555A]">
-                © 2026 Nipuna Dilshan.
-              </span>
             </div>
           </footer>
         </div>
