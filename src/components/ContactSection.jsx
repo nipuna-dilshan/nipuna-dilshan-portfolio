@@ -219,7 +219,7 @@ export default function ContactSection() {
                   href={`mailto:${EMAIL_ADDRESS}`}
                   className="flex-1 py-3.5 px-4 rounded-xl bg-[#1C2026] hover:bg-[#232830] border border-[#2C313A] hover:border-[#3E4552] text-white font-mono-tech text-xs font-semibold tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
                 >
-                  <span>Send Email</span>
+                  <span>Send E-mail</span>
                   <ArrowUpRight className="w-4 h-4 text-[#F47745] stroke-[2.2]" aria-hidden="true" />
                 </a>
 
