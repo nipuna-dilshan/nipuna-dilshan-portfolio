@@ -263,7 +263,7 @@ export default async function ProjectCaseStudyPage({ params }) {
                   key={shot.src}
                   className="rounded-2xl border border-[#262930] bg-[#14171A] overflow-hidden"
                 >
-                  <div className="relative aspect-[16/10] w-full">
+                  <div className="relative aspect-16/10 w-full">
                     <Image
                       src={shot.src}
                       alt={shot.alt || project.title}
