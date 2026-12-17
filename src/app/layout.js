@@ -3,8 +3,8 @@ import "./globals.css";
 import Preloader from "@/components/Preloader";
 
 export const metadata = {
-  title: "Nipuna Dilshan — AI Solutions Engineer",
-  description: "Personal portfolio of Nipuna Dilshan, AI Solutions Engineer building practical AI & automated software systems.",
+  title: "Nipuna Dilshan — Aspiring AI Engineer",
+  description: "Personal portfolio of Nipuna Dilshan, Aspiring AI Engineer building practical AI & automated software systems.",
 };
 
 export default function RootLayout({ children }) {

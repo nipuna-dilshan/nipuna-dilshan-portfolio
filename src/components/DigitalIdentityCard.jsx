@@ -178,7 +178,7 @@ export default function DigitalIdentityCard() {
               Nipuna Dilshan
             </h3>
             <p className="text-[#F47745] font-medium text-sm sm:text-base mt-0.5">
-              AI Solutions Engineer
+              Aspiring AI Engineer
             </p>
           </div>
 
@@ -200,7 +200,7 @@ export default function DigitalIdentityCard() {
                   className="w-1.5 h-1.5 rounded-full bg-[#10B981] shadow-[0_0_6px_rgba(16,185,129,0.7)]"
                   aria-hidden="true"
                 />
-                AI &amp; Automation Systems
+                AI & Automation Systems
               </span>
             </div>
           </div>
