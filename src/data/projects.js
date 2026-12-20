@@ -17,25 +17,32 @@ export const PROJECTS = [
     title: 'Lead Follow-up Management System',
     headline: 'Never Lose Track of a Lead Again.',
     caseStudyHeadline:
-      'A simpler way to manage leads and stay on top of every follow-up.',
+      'Turning scattered enquiries into an organized follow-up workflow.',
     shortDescription:
-      'A centralized lead management system designed to organize prospects, schedule follow-ups, and track pipeline progress.',
+      'A centralized workspace designed to help manage business enquiries, track lead progress, organize consultations and coordinate follow-up activities.',
+    caseStudyTags: ['Lead Management', 'Automation', 'CRM'],
     cardProblem:
       'Incoming leads and follow-up dates easily get missed across scattered chats and spreadsheets.',
     cardSolution:
       'Unifies lead profiles, pipeline status, and follow-up scheduling into one clear workspace.',
-    problemHeading: 'When leads are scattered, follow-ups get missed.',
+    problemHeading: 'Managing leads shouldn’t be complicated.',
     problemIntro:
-      'Without one dependable place for prospect information, teams rely on scattered records and memory to manage what happens next.',
+      'When enquiry details are spread across different channels, it becomes harder to see each lead’s status, remember the next action, and find the context from earlier conversations.',
     problem:
-      'Businesses often struggle to manage incoming leads, remember follow-up dates, and keep track of customer interactions when information is scattered across spreadsheets, messages, and disconnected tools.',
-    solutionHeading: 'One workspace. A clearer sales process.',
+      'Lead information, follow-up schedules, consultation details, and customer interactions can be difficult to manage when they are spread across disconnected tools.',
+    solutionHeading: 'Everything in one organized workspace.',
     solution:
-      'A centralized management platform that helps organize leads, monitor their current pipeline status, schedule and manage follow-up activities, and give teams a clearer operational view of every prospect.',
+      'The system brings lead management, status tracking, consultation scheduling, and follow-up activities into one centralized interface.',
     solutionParagraphs: [
-      'The system brings lead details, pipeline stage, follow-up schedule, and interaction history into one workspace. Each record keeps the prospect’s context alongside the next action, making the current state of every lead easier to review.',
+      'A shared dashboard gives the operator a clear overview of incoming enquiries and the work around them. Lead status, consultation scheduling, and follow-up activity sit within the same workspace, so the next step is easier to find.',
     ],
-    workflowHeading: 'From first inquiry to ongoing follow-up.',
+    workflowHeading: 'Connecting the enquiry to the follow-up process.',
+    automationSteps: [
+      { title: 'Website Form' },
+      { title: 'Supabase' },
+      { title: 'n8n' },
+      { title: 'Gmail + Cal.com' },
+    ],
     workflow: [
       {
         title: 'Capture a lead',
@@ -59,70 +66,83 @@ export const PROJECTS = [
       },
     ],
     // Set to e.g. '/projects/lead-followup-dashboard.png' once real asset is placed in public/projects/
-    image: null,
-    imageAlt: 'Lead Follow-up Management System dashboard interface',
+    image: '/lead-management-web.jpeg',
+    imageAlt:
+      'Business Growth CRM dashboard showing enquiry overview, recent leads, and automation status',
     requiredAssetHint: 'public/projects/lead-followup-dashboard.png',
     gallery: [],
     // Set actual URLs when available; null links remain hidden in UI
-    liveUrl: null,
+    liveUrl: 'https://lead-followup-management-system.vercel.app/admin',
     githubUrl: null,
     // Keep domain focus tags until the exact technology stack is confirmed
     cardTags: ['Lead Organization', 'Pipeline Tracking', 'Follow-up Scheduling'],
     challengeDetails: [
-      'Incoming inquiries are scattered across chats, spreadsheets and notes.',
-      'Follow-up dates are easy to forget.',
-      'Customer interaction history is difficult to track.',
-      'Teams lack a clear view of each prospect’s next action.',
+      'Lead information can become scattered across different communication channels.',
+      'Tracking the current status of each enquiry can become difficult.',
+      'Follow-up activities and consultation schedules need proper organization.',
+      'Previous interactions and next actions need to remain accessible.',
     ],
     solutionDetails: [
       'Unifies incoming prospects into one structured workspace where each lead has a clear status, assigned context, and scheduled next step.',
       'Keeps follow-up dates visible and actionable so teams can prioritize daily outreach instead of manually searching through scattered lists.',
       'Organizes interaction history alongside lead profiles, giving a clear overview of the active sales pipeline.',
     ],
-    featuresHeading: 'Key Features',
+    featuresHeading: 'Designed around everyday lead management.',
     features: [
       {
-        title: 'Centralized Lead Management',
+        title: 'Dashboard Overview',
         description:
-          'Keeps prospect profiles and inquiry details in one organized place.',
+          'Summarizes total enquiries, leads needing attention, active consultations, and booked sessions.',
       },
       {
-        title: 'Lead Status Tracking',
+        title: 'Lead Management',
         description:
-          'Makes each prospect’s place in the pipeline easy to see.',
+          'Presents recent enquiries with contact details, areas of interest, status, and date or session context.',
       },
       {
-        title: 'Follow-up Scheduling',
+        title: 'Follow-up Organization',
         description:
-          'Records upcoming follow-up dates and pending actions.',
+          'Keeps attention-needed leads and follow-up status visible from the admin workspace.',
       },
       {
-        title: 'Customer Interaction History',
+        title: 'Consultation Management',
         description:
-          'Keeps past conversations and updates with each lead.',
-      },
-      {
-        title: 'Pipeline Overview & Reporting',
-        description:
-          'Brings active leads and follow-up workloads into view.',
-      },
-      {
-        title: 'Search, Filtering & Organization',
-        description:
-          'Finds leads by pipeline stage, priority, or status.',
+          'Brings active consultations and booked sessions together with a dedicated calendar view.',
       },
     ],
-    // Populate with verified stack groups once confirmed
-    techGroups: [],
-    approachHeading: 'Structured around daily clarity.',
+    showcaseNotes: [
+      {
+        title: 'Overview statistics',
+        description:
+          'The dashboard summarizes enquiries, items needing attention, active consultations, and booked sessions.',
+      },
+      {
+        title: 'Recent leads',
+        description:
+          'A single table shows prospect details, interests, current status, and related dates or sessions.',
+      },
+      {
+        title: 'Automation status',
+        description:
+          'The dashboard labels the Form → Supabase → n8n → Gmail + Cal.com path as active.',
+      },
+    ],
+    techGroups: [
+      { category: 'Data', items: ['Supabase'] },
+      { category: 'Automation', items: ['n8n'] },
+      { category: 'Email & scheduling', items: ['Gmail', 'Cal.com'] },
+    ],
+    technologyNote:
+      'Supabase is visible in the live application’s data requests; the dashboard identifies the automation services above. The application source repository is not included here, so its frontend framework and server-side stack cannot be verified.',
+    approachHeading: 'Structure follows the work.',
     developmentApproach:
       'Organized around lead records, pipeline status, scheduled follow-ups, and customer interaction history, keeping the information needed for each next step together.',
     approachParagraphs: [
-      'The workflow centers on a lead record, with its pipeline stage, scheduled follow-up, and interaction history kept together. This keeps the core sales actions easy to find without splitting context across separate tools.',
+      'The admin interface opens with a concise overview, then separates lead review from calendar work. Summary counts and attention cues stay at the top level, while dedicated Leads and Calendar destinations provide a clear path into individual records and scheduled consultations.',
     ],
-    summaryHeading: 'Focused on practical follow-through.',
+    summaryHeading: 'A clearer place to keep enquiries moving.',
     summaryText:
-      'The system brings prospect details, pipeline progress, follow-up scheduling, and interaction history together in one place, making the next step for each lead easier to see.',
+      'The system brings enquiry details, lead progress, consultation scheduling, and follow-up coordination into a single workspace, making the process easier to review and act on.',
     businessValue: [],
   },
   {
@@ -188,71 +208,6 @@ export const PROJECTS = [
       'Intended to minimize context switching across separate internal spreadsheets and tools.',
       'Designed to improve operational visibility for small and growing teams.',
       'Establishes a scalable UI blueprint adaptable to custom company workflows.',
-    ],
-  },
-  {
-    id: '03',
-    slug: 'ai-learning-platform',
-    status: 'CONCEPT / DEMO',
-    category: 'Concept EdTech Platform',
-    isConcept: true,
-    title: 'AI-Powered Learning Platform',
-    headline: 'Make Learning More Connected.',
-    shortDescription:
-      'A concept learning platform designed to simplify course delivery, organize study materials, and support learner progress.',
-    cardProblem:
-      'Scattered course modules and rigid menus leave students disconnected from steady learning momentum.',
-    cardSolution:
-      'Structures courses, organized materials, and progress checkpoints into a calm student flow.',
-    problem:
-      'Traditional learning portals often scatter course modules, study materials, and progress updates across rigid menus, leaving students disconnected from clear study momentum.',
-    solution:
-      'A calm, connected learning interface concept that structures courses, study resources, and student progress into an intuitive, distraction-free flow.',
-    image: null,
-    imageAlt: 'AI-Powered Learning Platform concept interface',
-    requiredAssetHint: null,
-    gallery: [],
-    liveUrl: null,
-    githubUrl: null,
-    cardTags: ['Concept Architecture', 'Course Delivery', 'Student Experience'],
-    challengeDetails: [
-      'Students often struggle to stay oriented across fragmented modules, downloadable files, and scattered progress checkpoints.',
-      'Educators need a straightforward structure for organizing course materials without wrestling with overly complex LMS interfaces.',
-    ],
-    solutionDetails: [
-      'Proposes a unified student dashboard pairing clear course progression with well-organized lesson materials.',
-      'Designed around structured study paths where learning resources and progress tracking remain immediately visible.',
-    ],
-    featuresHeading: 'Concept Scope & Demonstrated Areas',
-    features: [
-      {
-        title: 'Course Management Structure',
-        description:
-          'Modular layout concept for organizing courses into clear lessons and structured milestones.',
-      },
-      {
-        title: 'Student Learning Dashboard',
-        description:
-          'Focused student home view highlighting active courses, upcoming lessons, and recent materials.',
-      },
-      {
-        title: 'Organized Learning Materials',
-        description:
-          'Clean resource indexing so readings, guides, and lesson notes remain easy to revisit.',
-      },
-      {
-        title: 'Progress Tracking',
-        description:
-          'Clear visual completion states intended to help learners maintain steady momentum.',
-      },
-    ],
-    techGroups: [],
-    developmentApproach:
-      'Explored as a concept platform prioritizing learner clarity and calm pacing—stripping away cluttered LMS chrome so course content and student progress take center stage.',
-    businessValue: [
-      'Intended to make course navigation more intuitive for both students and instructors.',
-      'Designed to keep study materials structured and accessible in one connected workspace.',
-      'Provides a clean product foundation for modern digital course delivery.',
     ],
   },
 ];
