@@ -16,16 +16,48 @@ export const PROJECTS = [
     isConcept: false,
     title: 'Lead Follow-up Management System',
     headline: 'Never Lose Track of a Lead Again.',
+    caseStudyHeadline:
+      'A simpler way to manage leads and stay on top of every follow-up.',
     shortDescription:
       'A centralized lead management system designed to organize prospects, schedule follow-ups, and track pipeline progress.',
     cardProblem:
       'Incoming leads and follow-up dates easily get missed across scattered chats and spreadsheets.',
     cardSolution:
       'Unifies lead profiles, pipeline status, and follow-up scheduling into one clear workspace.',
+    problemHeading: 'When leads are scattered, follow-ups get missed.',
+    problemIntro:
+      'Without one dependable place for prospect information, teams rely on scattered records and memory to manage what happens next.',
     problem:
       'Businesses often struggle to manage incoming leads, remember follow-up dates, and keep track of customer interactions when information is scattered across spreadsheets, messages, and disconnected tools.',
+    solutionHeading: 'One workspace. A clearer sales process.',
     solution:
       'A centralized management platform that helps organize leads, monitor their current pipeline status, schedule and manage follow-up activities, and give teams a clearer operational view of every prospect.',
+    solutionParagraphs: [
+      'The system brings lead details, pipeline stage, follow-up schedule, and interaction history into one workspace. Each record keeps the prospect’s context alongside the next action, making the current state of every lead easier to review.',
+    ],
+    workflowHeading: 'From first inquiry to ongoing follow-up.',
+    workflow: [
+      {
+        title: 'Capture a lead',
+        description:
+          'Record incoming inquiries and prospect details in one structured repository.',
+      },
+      {
+        title: 'Organize pipeline status',
+        description:
+          'Place each prospect in a clear stage so active opportunities stay easy to review.',
+      },
+      {
+        title: 'Schedule follow-ups',
+        description:
+          'Track upcoming follow-up dates and pending actions before outreach slips.',
+      },
+      {
+        title: 'Review customer interactions',
+        description:
+          'Keep past conversations and notes alongside each profile to inform the next step.',
+      },
+    ],
     // Set to e.g. '/projects/lead-followup-dashboard.png' once real asset is placed in public/projects/
     image: null,
     imageAlt: 'Lead Follow-up Management System dashboard interface',
@@ -37,57 +69,61 @@ export const PROJECTS = [
     // Keep domain focus tags until the exact technology stack is confirmed
     cardTags: ['Lead Organization', 'Pipeline Tracking', 'Follow-up Scheduling'],
     challengeDetails: [
-      'Incoming prospect inquiries frequently get buried across chat threads, spreadsheets, and personal notes, leading to delayed responses.',
-      'Without structured follow-up reminders and status stages, sales teams risk forgetting warm opportunities at critical decision points.',
-      'Fragmented customer interaction records make it difficult to see who contacted a lead last and what the next concrete action should be.',
+      'Incoming inquiries are scattered across chats, spreadsheets and notes.',
+      'Follow-up dates are easy to forget.',
+      'Customer interaction history is difficult to track.',
+      'Teams lack a clear view of each prospect’s next action.',
     ],
     solutionDetails: [
       'Unifies incoming prospects into one structured workspace where each lead has a clear status, assigned context, and scheduled next step.',
       'Keeps follow-up dates visible and actionable so teams can prioritize daily outreach instead of manually searching through scattered lists.',
       'Organizes interaction history alongside lead profiles, giving a clear overview of the active sales pipeline.',
     ],
-    featuresHeading: 'Core System Capabilities',
+    featuresHeading: 'Key Features',
     features: [
       {
         title: 'Centralized Lead Management',
         description:
-          'Stores prospect profiles and inquiry details in a single organized repository rather than scattered spreadsheets.',
+          'Keeps prospect profiles and inquiry details in one organized place.',
       },
       {
         title: 'Lead Status Tracking',
         description:
-          'Provides structured pipeline stages so teams can immediately see where every prospect stands.',
+          'Makes each prospect’s place in the pipeline easy to see.',
       },
       {
         title: 'Follow-up Scheduling',
         description:
-          'Tracks upcoming follow-up dates and pending actions to reduce missed outreach opportunities.',
+          'Records upcoming follow-up dates and pending actions.',
       },
       {
         title: 'Customer Interaction History',
         description:
-          'Maintains context around past conversations and updates so follow-ups stay informed and consistent.',
+          'Keeps past conversations and updates with each lead.',
       },
       {
         title: 'Pipeline Overview & Reporting',
         description:
-          'Surfaces active leads and follow-up workloads through a clearer operational overview.',
+          'Brings active leads and follow-up workloads into view.',
       },
       {
         title: 'Search, Filtering & Organization',
         description:
-          'Makes it fast to locate specific leads or filter prospects by stage, priority, or status.',
+          'Finds leads by pipeline stage, priority, or status.',
       },
     ],
     // Populate with verified stack groups once confirmed
     techGroups: [],
+    approachHeading: 'Structured around daily clarity.',
     developmentApproach:
-      'Designed around day-to-day operational clarity first—prioritizing fast lead lookup, unambiguous status transitions, and low-friction follow-up logging so teams actually use the system consistently rather than reverting to ad-hoc spreadsheets.',
-    businessValue: [
-      'Reduces the risk of losing warm leads due to forgotten follow-ups or disorganized notes.',
-      'Gives business owners and teams an immediate, single-screen overview of active pipeline opportunities.',
-      'Creates repeatable accountability around lead response times and ongoing prospect communication.',
+      'Organized around lead records, pipeline status, scheduled follow-ups, and customer interaction history, keeping the information needed for each next step together.',
+    approachParagraphs: [
+      'The workflow centers on a lead record, with its pipeline stage, scheduled follow-up, and interaction history kept together. This keeps the core sales actions easy to find without splitting context across separate tools.',
     ],
+    summaryHeading: 'Focused on practical follow-through.',
+    summaryText:
+      'The system brings prospect details, pipeline progress, follow-up scheduling, and interaction history together in one place, making the next step for each lead easier to see.',
+    businessValue: [],
   },
   {
     id: '02',
