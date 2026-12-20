@@ -12,7 +12,7 @@ export default function ProjectVisualFrame({
   if (project.image) {
     return (
       <div
-        className={`relative w-full aspect-16/10 rounded-xl overflow-hidden border ${
+        className={`relative w-full aspect-video rounded-xl overflow-hidden border ${
           isLight
             ? 'border-[#DFDBD2] bg-white shadow-[0_18px_38px_-12px_rgba(17,19,21,0.16)]'
             : 'border-[#282B30] bg-[#16181B]'
@@ -24,7 +24,7 @@ export default function ProjectVisualFrame({
           fill
           priority={priority}
           sizes="(max-width: 1024px) 100vw, 56vw"
-          className="object-cover object-top"
+          className="object-cover object-center"
         />
       </div>
     );

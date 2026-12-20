@@ -14,6 +14,7 @@ import {
   getAdjacentProjects,
   getProjectBySlug,
 } from '@/data/projects';
+import LeadFollowUpCaseStudy from '@/components/LeadFollowUpCaseStudy';
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({
@@ -56,6 +57,16 @@ export default async function ProjectCaseStudyPage({ params }) {
     ? project.approachParagraphs
     : [project.developmentApproach];
   const workflowSteps = project.workflow || [];
+
+  if (project.slug === 'lead-follow-up-management') {
+    return (
+      <LeadFollowUpCaseStudy
+        project={project}
+        nextProject={nextProject}
+        totalFormatted={totalFormatted}
+      />
+    );
+  }
 
   return (
     <div
