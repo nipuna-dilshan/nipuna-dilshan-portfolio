@@ -60,11 +60,7 @@ export default async function ProjectCaseStudyPage({ params }) {
 
   if (project.slug === 'lead-follow-up-management') {
     return (
-      <LeadFollowUpCaseStudy
-        project={project}
-        nextProject={nextProject}
-        totalFormatted={totalFormatted}
-      />
+      <LeadFollowUpCaseStudy project={project} />
     );
   }
 
