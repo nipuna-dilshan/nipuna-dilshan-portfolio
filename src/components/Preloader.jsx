@@ -98,7 +98,7 @@ export default function Preloader() {
               ease: [0.76, 0, 0.24, 1],
             },
           }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#111315] bg-editorial-grid-dark select-none overflow-hidden px-6"
+          className="fixed inset-0 z-100 flex items-center justify-center bg-[#111315] bg-editorial-grid-dark select-none overflow-hidden px-6"
         >
           {/* Subtle Ambient Glow */}
           <div
@@ -114,7 +114,7 @@ export default function Preloader() {
             initial={{ opacity: 0.9, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-[220px] sm:w-[300px]"
+            className="relative z-10 w-55 sm:w-75"
           >
             <svg
               viewBox="0 0 348 72"

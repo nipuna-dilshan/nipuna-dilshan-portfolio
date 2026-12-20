@@ -202,7 +202,7 @@ export default function AboutSection() {
               <div ref={timelineRef} className="relative pl-8 sm:pl-10">
                 {/* Vertical Spine Base Track */}
                 <div
-                  className="absolute left-[11px] sm:left-[13px] top-6 bottom-6 w-[2px] bg-[#E2DDD3] rounded-full overflow-hidden"
+                  className="absolute left-2.75 sm:left-3.25 top-6 bottom-6 w-0.5 bg-[#E2DDD3] rounded-full overflow-hidden"
                   aria-hidden="true"
                 >
                   <motion.div
@@ -254,7 +254,7 @@ export default function AboutSection() {
 
                         {/* Refined Horizontal Connector Tick */}
                         <span
-                          className={`absolute -left-2 sm:-left-3 top-[35px] sm:top-[37px] w-2 sm:w-3 h-[1.5px] transition-colors duration-300 ${
+                          className={`absolute -left-2 sm:-left-3 top-8.75 sm:top-9.25 w-2 sm:w-3 h-[1.5px] transition-colors duration-300 ${
                             isActiveNode ? 'bg-[#F47745]' : 'bg-[#E2DDD3]'
                           }`}
                           aria-hidden="true"
@@ -291,7 +291,7 @@ export default function AboutSection() {
                             {item.highlightValue && HighlightIcon && (
                               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF4EE] border border-[#FADBC9] font-mono-tech text-[10px] sm:text-[11px] font-semibold tracking-[0.06em] text-[#C85322]">
                                 <HighlightIcon
-                                  className="w-3 h-3 text-[#F47745] stroke-[2]"
+                                  className="w-3 h-3 text-[#F47745] stroke-2"
                                   aria-hidden="true"
                                 />
                                 {item.highlightLabel}: {item.highlightValue}
@@ -322,7 +322,7 @@ export default function AboutSection() {
               </div>
             </div>
 
-            {/* Right Column: Achievements & Currently Learning Panels */}
+            {/* Right Column: Achievements & Areas of Interest Panels */}
             <div className="lg:col-span-5 space-y-6">
               {/* Achievements Panel */}
               <motion.section
