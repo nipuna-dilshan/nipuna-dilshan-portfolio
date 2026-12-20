@@ -2,433 +2,299 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  ArrowDown,
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  FolderGit2,
+  CalendarCheck,
+  ChartNoAxesColumnIncreasing,
+  FolderOpen,
 } from 'lucide-react';
 
-export default function LeadFollowUpCaseStudy({
-  project,
-  nextProject,
-  totalFormatted,
-}) {
+const navigationItems = [
+  { label: 'Home', href: '/#home' },
+  { label: 'Capabilities', href: '/#capabilities' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Process', href: '/#process' },
+  { label: 'About', href: '/#about' },
+];
+
+export default function LeadFollowUpCaseStudy({ project }) {
+  const capabilities = [
+    {
+      title: 'Lead Organization',
+      description:
+        'Organize incoming enquiries and prospect details in one place.',
+      Icon: FolderOpen,
+    },
+    {
+      title: 'Pipeline Visibility',
+      description:
+        'Track lead progress and see each prospect’s current status.',
+      Icon: ChartNoAxesColumnIncreasing,
+    },
+    {
+      title: 'Follow-up Coordination',
+      description:
+        'Manage follow-up activity and consultation scheduling.',
+      Icon: CalendarCheck,
+    },
+  ];
+
   return (
-    <div className="lead-follow-up-case-study min-h-screen overflow-x-clip bg-editorial-grid-light text-[#111315] selection:bg-[#F47745] selection:text-white">
-      <header className="sticky top-0 z-40 border-b border-[#E5E1D8] bg-[#F7F5F0]/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Link
-            href="/#projects"
-            className="group inline-flex items-center gap-2 text-xs font-medium text-[#52555A] transition-colors hover:text-[#111315] motion-reduce:transition-none sm:text-sm"
-          >
-            <ArrowLeft
-              className="h-4 w-4 text-[#C85322] transition-transform group-hover:-translate-x-0.5 motion-reduce:transition-none"
-              aria-hidden="true"
-            />
-            <span>Back to Projects</span>
-          </Link>
-
-          <Link
-            href="/"
-            className="flex items-center gap-0.5 focus:outline-none"
-            aria-label="Nipuna Dilshan - Home"
-          >
-            <span className="font-display text-lg font-extrabold tracking-tight text-[#111315]">
-              NIPUNA
-            </span>
-            <span className="font-display text-lg font-extrabold text-[#F47745]">
-              .
-            </span>
-          </Link>
-
-          <span className="font-mono-tech text-xs text-[#6D7076]">
-            {project.id} / {totalFormatted}
-          </span>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-6xl px-5 sm:px-8">
-        <section
-          aria-labelledby="case-study-title"
-          className="pb-14 pt-14 sm:pb-16 sm:pt-20"
-        >
-          <div className="max-w-4xl space-y-6">
-            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C85322] sm:text-xs">
-              Featured Project <span aria-hidden="true">/</span> Business
-              Automation
-            </p>
-
-            <h1
-              id="case-study-title"
-              className="font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-[#111315] sm:text-6xl lg:text-7xl"
-            >
-              {project.title}
-            </h1>
-
-            <p className="max-w-3xl font-display text-xl font-semibold leading-snug tracking-tight text-[#C85322] sm:text-2xl lg:text-3xl">
-              {project.caseStudyHeadline}
-            </p>
-
-            <p className="max-w-2xl text-base leading-[1.75] text-[#52555A] sm:text-lg">
-              {project.shortDescription}
-            </p>
-
-            <ul
-              aria-label="Project categories"
-              className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1 text-sm font-medium text-[#52555A]"
-            >
-              {project.caseStudyTags.map((tag, index) => (
-                <li key={tag} className="inline-flex items-center gap-3">
-                  {index > 0 && (
-                    <span className="text-[#C4BEB3]" aria-hidden="true">
-                      /
-                    </span>
-                  )}
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <figure className="group mt-10 overflow-hidden rounded-xl border border-[#DCD8CF] bg-white shadow-[0_20px_60px_-32px_rgba(17,19,21,0.28)] transition-shadow duration-300 hover:shadow-[0_24px_70px_-30px_rgba(17,19,21,0.34)] motion-reduce:transition-none sm:mt-14">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              width={2940}
-              height={1670}
-              priority
-              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 100vw, 1152px"
-              className="block h-auto w-full"
-            />
-          </figure>
-        </section>
-
-        <section
-          aria-labelledby="problem-heading"
-          className="grid grid-cols-1 gap-8 border-t border-[#DCD8CF] py-14 sm:py-16 lg:grid-cols-12 lg:gap-12"
-        >
-          <div className="space-y-3 lg:col-span-5">
-            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C85322] sm:text-xs">
-              01 / The Problem
-            </p>
-            <h2
-              id="problem-heading"
-              className="font-display text-3xl font-bold leading-tight tracking-tight text-[#111315] sm:text-4xl"
-            >
-              {project.problemHeading}
-            </h2>
-          </div>
-
-          <div className="space-y-6 lg:col-span-7">
-            <p className="max-w-2xl text-base leading-[1.75] text-[#52555A] sm:text-lg">
-              {project.problemIntro}
-            </p>
-            <ol className="divide-y divide-[#E5E1D8] border-y border-[#E5E1D8]">
-              {project.challengeDetails.map((detail, index) => (
-                <li
-                  key={detail}
-                  className="flex items-start gap-4 py-4 text-sm leading-relaxed text-[#1F2328] sm:text-base"
-                >
-                  <span
-                    className="shrink-0 pt-0.5 font-mono-tech text-xs font-semibold text-[#C85322]"
-                    aria-hidden="true"
-                  >
-                    0{index + 1}
-                  </span>
-                  <span>{detail}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="solution-heading"
-          className="grid grid-cols-1 gap-8 border-t border-[#DCD8CF] py-14 sm:py-16 lg:grid-cols-12 lg:gap-12"
-        >
-          <div className="space-y-3 lg:col-span-5">
-            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C85322] sm:text-xs">
-              02 / The Solution
-            </p>
-            <h2
-              id="solution-heading"
-              className="font-display text-3xl font-bold leading-tight tracking-tight text-[#111315] sm:text-4xl"
-            >
-              {project.solutionHeading}
-            </h2>
-          </div>
-
-          <div className="space-y-4 lg:col-span-7">
-            {project.solutionParagraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="max-w-2xl text-base leading-[1.75] text-[#52555A] sm:text-lg"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="automation-heading"
-          className="space-y-9 border-t border-[#DCD8CF] py-14 sm:py-16"
-        >
-          <div className="max-w-3xl space-y-3">
-            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C85322] sm:text-xs">
-              03 / How the Automation Works
-            </p>
-            <h2
-              id="automation-heading"
-              className="font-display text-3xl font-bold leading-tight tracking-tight text-[#111315] sm:text-4xl"
-            >
-              {project.workflowHeading}
-            </h2>
-            <p className="max-w-2xl text-base leading-[1.75] text-[#52555A]">
-              The live dashboard presents this connected path as active.
-            </p>
-          </div>
-
-          <ol className="grid grid-cols-1 gap-y-7 md:grid-cols-4 md:gap-x-8 md:gap-y-0">
-            {project.automationSteps.map((step, index) => (
-              <li
-                key={step.title}
-                className="relative border-l-2 border-[#DCD8CF] py-1 pl-5 md:border-l-0 md:border-t-2 md:pb-0 md:pl-0 md:pt-5"
-              >
-                <span className="mb-2 block font-mono-tech text-xs font-semibold text-[#C85322]">
-                  0{index + 1}
-                </span>
-                <h3 className="font-display text-lg font-bold tracking-tight text-[#111315] sm:text-xl">
-                  {step.title}
-                </h3>
-                {index < project.automationSteps.length - 1 && (
-                  <>
-                    <ArrowDown
-                      className="absolute -bottom-6 left-[-0.65rem] h-4 w-4 text-[#C85322] md:hidden"
-                      aria-hidden="true"
-                    />
-                    <ArrowRight
-                      className="absolute -right-6 top-[-0.55rem] hidden h-4 w-4 text-[#C85322] md:block"
-                      aria-hidden="true"
-                    />
-                  </>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section
-          aria-labelledby="features-heading"
-          className="space-y-9 border-t border-[#DCD8CF] py-14 sm:py-16"
-        >
-          <div className="max-w-3xl space-y-3">
-            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C85322] sm:text-xs">
-              04 / Key Features
-            </p>
-            <h2
-              id="features-heading"
-              className="font-display text-3xl font-bold leading-tight tracking-tight text-[#111315] sm:text-4xl"
-            >
-              {project.featuresHeading}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
-            {project.features.map((feature, index) => (
-              <article
-                key={feature.title}
-                className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-t border-[#E5E1D8] py-5 sm:gap-4 sm:py-6"
-              >
-                <span
-                  className="pt-1 font-mono-tech text-xs font-semibold text-[#C85322]"
-                  aria-hidden="true"
-                >
-                  0{index + 1}
-                </span>
-                <div className="space-y-1.5">
-                  <h3 className="font-display text-lg font-bold leading-snug tracking-tight text-[#111315]">
-                    {feature.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#52555A] sm:text-base">
-                    {feature.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="showcase-heading"
-          className="space-y-9 border-t border-[#DCD8CF] py-14 sm:py-16"
-        >
-          <div className="max-w-3xl space-y-3">
-            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C85322] sm:text-xs">
-              05 / Application Overview
-            </p>
-            <h2
-              id="showcase-heading"
-              className="font-display text-3xl font-bold leading-tight tracking-tight text-[#111315] sm:text-4xl"
-            >
-              A closer look at the system.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-x-10 md:grid-cols-3">
-            {project.showcaseNotes.map((note, index) => (
-              <article
-                key={note.title}
-                className="border-t border-[#E5E1D8] py-5 sm:py-6"
-              >
-                <span className="mb-4 block font-mono-tech text-xs font-semibold text-[#C85322]">
-                  0{index + 1}
-                </span>
-                <h3 className="mb-2 font-display text-lg font-bold tracking-tight text-[#111315]">
-                  {note.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#52555A] sm:text-base">
-                  {note.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="technology-heading"
-          className="grid grid-cols-1 gap-8 border-t border-[#DCD8CF] py-14 sm:py-16 lg:grid-cols-12 lg:gap-12"
-        >
-          <div className="space-y-3 lg:col-span-5">
-            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C85322] sm:text-xs">
-              06 / Technology
-            </p>
-            <h2
-              id="technology-heading"
-              className="font-display text-3xl font-bold leading-tight tracking-tight text-[#111315] sm:text-4xl"
-            >
-              The technologies behind the system.
-            </h2>
-          </div>
-
-          <div className="space-y-5 lg:col-span-7">
-            <dl className="divide-y divide-[#E5E1D8] border-y border-[#E5E1D8]">
-              {project.techGroups.map((group) => (
-                <div
-                  key={group.category}
-                  className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3 sm:gap-6"
-                >
-                  <dt className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.13em] text-[#6D7076]">
-                    {group.category}
-                  </dt>
-                  <dd className="text-sm font-medium leading-relaxed text-[#111315] sm:col-span-2 sm:text-base">
-                    {group.items.join(' · ')}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#6D7076]">
-              {project.technologyNote}
-            </p>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="approach-heading"
-          className="grid grid-cols-1 gap-8 border-t border-[#DCD8CF] py-14 sm:py-16 lg:grid-cols-12 lg:gap-12"
-        >
-          <div className="space-y-3 lg:col-span-5">
-            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C85322] sm:text-xs">
-              07 / Development Approach
-            </p>
-            <h2
-              id="approach-heading"
-              className="font-display text-3xl font-bold leading-tight tracking-tight text-[#111315] sm:text-4xl"
-            >
-              {project.approachHeading}
-            </h2>
-          </div>
-
-          <div className="space-y-4 lg:col-span-7">
-            {project.approachParagraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="max-w-2xl text-base leading-[1.75] text-[#52555A]"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </section>
-
-        <footer className="space-y-9 border-t border-[#DCD8CF] py-14 sm:py-16">
-          <div className="max-w-3xl space-y-4">
-            <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C85322] sm:text-xs">
-              Project Summary
-            </p>
-            <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-[#111315] sm:text-4xl">
-              {project.summaryHeading}
-            </h2>
-            <p className="max-w-2xl text-base leading-[1.75] text-[#52555A] sm:text-lg">
-              {project.summaryText}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-b border-[#E5E1D8] pb-8">
+    <div className="lead-follow-up-case-study min-h-screen overflow-x-clip bg-editorial-grid-dark p-1.5 text-[#111315] selection:bg-[#F47745] selection:text-white sm:p-4">
+      <div className="mx-auto min-h-[calc(100vh-0.75rem)] max-w-360 overflow-hidden rounded-xl bg-[#FAF8F4] sm:min-h-[calc(100vh-2rem)] sm:rounded-2xl">
+        <header className="border-b border-[#E8E4DC]">
+          <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-5 px-5 sm:min-h-20 sm:px-8 lg:px-10">
             <Link
-              href="/#projects"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#111315] transition-colors hover:text-[#C85322] motion-reduce:transition-none"
+              href="/"
+              className="flex shrink-0 items-center gap-0.5"
+              aria-label="Nipuna Dilshan - Home"
             >
-              <ArrowLeft className="h-4 w-4 text-[#C85322]" aria-hidden="true" />
-              Back to Projects
+              <span className="font-display text-base font-extrabold tracking-tight text-[#111315] sm:text-lg">
+                NIPUNA
+              </span>
+              <span className="font-display text-base font-extrabold text-[#F47745] sm:text-lg">
+                .
+              </span>
             </Link>
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-[#F47745] px-4 py-2.5 text-sm font-semibold text-[#111315] transition-colors hover:bg-[#F58A5F] motion-reduce:transition-none"
-              >
-                Open Live Application
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            )}
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#111315] transition-colors hover:text-[#C85322] motion-reduce:transition-none"
-              >
-                <FolderGit2 className="h-4 w-4 text-[#C85322]" aria-hidden="true" />
-                GitHub Repository
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            )}
-          </div>
 
-          {nextProject && (
-            <nav aria-label="More projects" className="flex justify-end">
-              <Link
-                href={`/projects/${nextProject.slug}`}
-                className="group inline-flex flex-col items-end gap-1 text-right"
+            <nav
+              aria-label="Main navigation"
+              className="hidden items-center gap-2 md:flex lg:gap-3"
+            >
+              {navigationItems.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  aria-current={item.label === 'Projects' ? 'page' : undefined}
+                  className={`rounded-md px-3.5 py-2 text-xs font-medium transition-colors lg:text-sm ${
+                    item.label === 'Projects'
+                      ? 'bg-[#F0EDE6] text-[#111315]'
+                      : 'text-[#52555A] hover:text-[#F47745]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
+            <Link
+              href="/#contact"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#F47745] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_4px_16px_rgba(244,119,69,0.28)] transition-colors hover:bg-[#e26735] sm:text-sm"
+            >
+              Let&apos;s Talk
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </header>
+
+        <main>
+          <section
+            aria-labelledby="case-study-title"
+            className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-9 px-5 py-10 sm:px-8 sm:py-12 md:grid-cols-12 md:gap-5 md:pb-4 md:pt-6 lg:gap-10 lg:px-10 lg:py-14"
+          >
+            <div className="md:col-span-5">
+              <p className="mb-3 inline-flex items-center gap-2 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F47745] sm:text-[11px] md:mb-1">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[#F47745]"
+                  aria-hidden="true"
+                />
+                {project.id} / {project.status}
+              </p>
+
+              <p className="mb-2 text-xs font-medium text-[#52555A] sm:text-sm md:mb-1">
+                {project.title}
+              </p>
+
+              <h1
+                id="case-study-title"
+                className="max-w-xl font-display text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.045em] text-[#111315] sm:text-5xl md:max-w-57.5 md:text-3xl lg:max-w-xl lg:text-[3.4rem]"
               >
-                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#6D7076]">
-                  Next Project
+                {project.headline}
+              </h1>
+
+              <p className="mt-3 max-w-lg text-sm leading-[1.7] text-[#52555A] sm:text-base md:mt-2 md:text-[12px] lg:text-base">
+                A centralized workspace to organize enquiries, track lead
+                progress, and coordinate follow-ups.
+              </p>
+
+              <div className="mt-5 max-w-lg border-t border-[#E5E1D8] pt-3 md:mt-3 md:pt-2">
+                <div className="space-y-3 md:space-y-2">
+                  <div>
+                    <p className="mb-1 font-mono-tech text-[9px] font-semibold uppercase tracking-[0.14em] text-[#F47745] sm:text-[10px]">
+                      The Problem
+                    </p>
+                    <p className="text-xs leading-relaxed text-[#52555A] sm:text-[13px] md:text-[10px] md:leading-[1.4] lg:text-[13px]">
+                      Scattered enquiries and disconnected records make follow-up
+                      dates and customer history difficult to track.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="mb-1 font-mono-tech text-[9px] font-semibold uppercase tracking-[0.14em] text-[#F47745] sm:text-[10px]">
+                      The Solution
+                    </p>
+                    <p className="text-xs leading-relaxed text-[#52555A] sm:text-[13px] md:text-[10px] md:leading-[1.4] lg:text-[13px]">
+                      One workspace brings lead details, pipeline status,
+                      follow-up scheduling, and interaction history together.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 md:mt-4">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#F47745] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#e26735] sm:text-sm md:gap-1.5 md:px-2.5 md:py-2 md:text-[10px] lg:gap-2 lg:px-3.5 lg:py-2.5 lg:text-sm"
+                  >
+                    View Live Application
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                )}
+                <Link
+                  href="/#projects"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#E5E1D8] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#111315] transition-colors hover:border-[#C8C1B5] sm:text-sm md:gap-1.5 md:px-2.5 md:py-2 md:text-[10px] lg:gap-2 lg:px-3.5 lg:py-2.5 lg:text-sm"
+                >
                   <ArrowRight
-                    className="h-3.5 w-3.5 text-[#C85322] transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                    className="h-3.5 w-3.5 rotate-180"
                     aria-hidden="true"
                   />
-                </span>
-                <span className="font-display text-lg font-bold text-[#111315] transition-colors group-hover:text-[#C85322] motion-reduce:transition-none">
-                  {nextProject.title}
-                </span>
+                  Back to Projects
+                </Link>
+              </div>
+            </div>
+
+            {project.image && (
+              <figure className="overflow-hidden rounded-xl bg-white shadow-[0_18px_45px_-30px_rgba(17,19,21,0.42)] md:col-span-7">
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width={2940}
+                  height={1670}
+                  priority
+                  sizes="(max-width: 1023px) 100vw, 58vw"
+                  className="block h-auto w-full"
+                />
+              </figure>
+            )}
+          </section>
+
+          <section
+            aria-labelledby="workflow-heading"
+            className="bg-[#F2EFE8]"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 sm:px-8 md:flex-row md:items-center md:justify-between md:py-4 lg:px-10">
+              <div className="shrink-0">
+                <p className="font-mono-tech text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F47745] sm:text-[10px]">
+                  Architecture
+                </p>
+                <h2
+                  id="workflow-heading"
+                  className="mt-1 font-display text-lg font-bold tracking-tight text-[#111315] sm:text-xl md:text-base lg:text-xl"
+                >
+                  How the System Connects
+                </h2>
+              </div>
+
+              <ol
+                aria-label="Lead automation flow"
+                className="flex flex-wrap items-center gap-x-2 gap-y-2 md:gap-x-1.5"
+              >
+                {project.automationSteps.map((step, index) => (
+                  <li
+                    key={step.title}
+                    className="flex items-center gap-2 md:gap-1.5"
+                  >
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#E8E4DC] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#292B2F] sm:text-xs md:gap-1.5 md:px-2 md:py-1 md:text-[10px] lg:gap-2 lg:px-3 lg:py-1.5 lg:text-xs">
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-[#F47745]"
+                        aria-hidden="true"
+                      />
+                      {step.title}
+                    </span>
+                    {index < project.automationSteps.length - 1 && (
+                      <ArrowRight
+                        className="h-3.5 w-3.5 text-[#F47745] md:h-3 md:w-3 lg:h-3.5 lg:w-3.5"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="capabilities-heading"
+            className="mx-auto max-w-7xl px-5 py-9 sm:px-8 sm:py-11 md:py-6 lg:px-10 lg:py-11"
+          >
+            <div className="mb-6">
+              <p className="font-mono-tech text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F47745] sm:text-[10px]">
+                Key Capabilities
+              </p>
+              <h2
+                id="capabilities-heading"
+                className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#111315] sm:text-3xl md:text-lg lg:text-3xl"
+              >
+                What the System Helps Manage
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-x-10 md:grid-cols-3">
+              {capabilities.map(({ title, description, Icon }) => (
+                <article
+                  key={title}
+                  className="border-t border-[#E5E1D8] py-4 sm:py-5 md:py-3 lg:py-5"
+                >
+                  <h3 className="flex items-center gap-2 font-display text-sm font-bold tracking-tight text-[#111315] sm:text-base md:text-xs lg:text-base">
+                    <Icon
+                      className="h-4 w-4 shrink-0 text-[#F47745]"
+                      aria-hidden="true"
+                    />
+                    {title}
+                  </h3>
+                  <p className="mt-2 max-w-sm text-xs leading-relaxed text-[#52555A] sm:text-[13px] md:text-[10px] lg:text-[13px]">
+                    {description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        </main>
+
+        <footer className="border-t border-[#E8E4DC]">
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 text-[10px] text-[#52555A] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:text-xs md:text-[10px] lg:px-10 lg:text-xs">
+            <p>
+              © {new Date().getFullYear()} Nipuna Dilshan. All rights reserved.
+            </p>
+            <nav aria-label="Social links" className="flex items-center gap-5">
+              <Link
+                href="/#contact"
+                className="transition-colors hover:text-[#F47745]"
+              >
+                WhatsApp
               </Link>
+              <a
+                href="https://www.linkedin.com/in/ndilshan/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#F47745]"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/nipuna-dilshan"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#F47745]"
+              >
+                GitHub
+              </a>
             </nav>
-          )}
+          </div>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }
