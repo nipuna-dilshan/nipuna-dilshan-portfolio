@@ -228,7 +228,7 @@ export default function ProcessSection() {
             {/* Desktop Horizontal Scroll Progress Spine */}
             <div className="hidden lg:block relative mb-6" aria-hidden="true">
               {/* Base Track spanning center of Col 1 (12.5%) to center of Col 4 (87.5%) */}
-              <div className="absolute top-1/2 -translate-y-1/2 left-[12.5%] right-[12.5%] h-[2px] bg-[#262930] rounded-full overflow-hidden">
+              <div className="absolute top-1/2 -translate-y-1/2 left-[12.5%] right-[12.5%] h-0.5 bg-[#262930] rounded-full overflow-hidden">
                 <motion.div
                   style={{
                     scaleX: prefersReducedMotion ? 1 : desktopLineProgress,
@@ -268,7 +268,7 @@ export default function ProcessSection() {
 
             {/* Mobile/Tablet Vertical Scroll Progress Spine */}
             <div
-              className="lg:hidden absolute left-[15px] top-7 bottom-7 w-[2px] bg-[#262930] rounded-full overflow-hidden"
+              className="lg:hidden absolute left-3.75 top-7 bottom-7 w-0.5 bg-[#262930] rounded-full overflow-hidden"
               aria-hidden="true"
             >
               <motion.div
