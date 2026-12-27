@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-page-custom-font */
 import "./globals.css";
 import Preloader from "@/components/Preloader";
-import Snowfall from "@/components/Snowfall";
+import SeasonalSnowfall from "@/components/SeasonalSnowfall";
 
 export const metadata = {
   title: "Nipuna Dilshan — Aspiring AI Engineer",
@@ -24,7 +24,7 @@ export default function RootLayout({ children }) {
         className="bg-[#111315] text-[#FFFFFF] antialiased selection:bg-[#F47745] selection:text-white font-sans min-h-screen"
       >
         <Preloader />
-        <Snowfall />
+        <SeasonalSnowfall />
         {children}
       </body>
     </html>
