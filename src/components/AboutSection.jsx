@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import {
   MotionConfig,
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -95,7 +96,10 @@ const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 export default function AboutSection() {
   const prefersReducedMotion = useReducedMotion();
   const timelineRef = useRef(null);
-  const [hoveredEduId, setHoveredEduId] = useState(null);
+  const timelineTrackRef = useRef(null);
+  const timelineNodeRefs = useRef([]);
+  const nodeProgressRef = useRef([]);
+  const [reachedNodes, setReachedNodes] = useState([]);
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -107,6 +111,64 @@ export default function AboutSection() {
     damping: 24,
     mass: 0.35,
     restDelta: 0.001,
+  });
+
+  const updateReachedNodes = useCallback((progress, thresholds) => {
+    const next = thresholds.map(
+      (threshold) => threshold !== null && progress >= threshold
+    );
+
+    setReachedNodes((current) =>
+      current.length === next.length &&
+      current.every((isReached, index) => isReached === next[index])
+        ? current
+        : next
+    );
+  }, []);
+
+  const measureNodeProgress = useCallback(() => {
+    const track = timelineTrackRef.current;
+    if (!track) return;
+
+    const trackRect = track.getBoundingClientRect();
+    const thresholds = timelineNodeRefs.current.map((node) => {
+      if (!node || trackRect.height === 0) return null;
+
+      const nodeRect = node.getBoundingClientRect();
+      const nodeCenter = nodeRect.top + nodeRect.height / 2;
+      return Math.max(
+        0,
+        Math.min(1, (nodeCenter - trackRect.top) / trackRect.height)
+      );
+    });
+
+    nodeProgressRef.current = thresholds;
+    updateReachedNodes(smoothLineProgress.get(), thresholds);
+  }, [smoothLineProgress, updateReachedNodes]);
+
+  useLayoutEffect(() => {
+    const timeline = timelineRef.current;
+    const track = timelineTrackRef.current;
+    if (!timeline || !track) return;
+
+    measureNodeProgress();
+
+    const resizeObserver = new ResizeObserver(measureNodeProgress);
+    resizeObserver.observe(timeline);
+    resizeObserver.observe(track);
+    timelineNodeRefs.current.forEach((node) => {
+      if (node) resizeObserver.observe(node);
+    });
+    window.addEventListener('resize', measureNodeProgress);
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener('resize', measureNodeProgress);
+    };
+  }, [measureNodeProgress]);
+
+  useMotionValueEvent(smoothLineProgress, 'change', (progress) => {
+    updateReachedNodes(progress, nodeProgressRef.current);
   });
 
   const viewportConfig = { once: true, amount: 0.15 };
@@ -202,6 +264,7 @@ export default function AboutSection() {
               <div ref={timelineRef} className="relative pl-8 sm:pl-10">
                 {/* Vertical Spine Base Track */}
                 <div
+                  ref={timelineTrackRef}
                   className="absolute left-2.75 sm:left-3.25 top-6 bottom-6 w-0.5 bg-[#E2DDD3] rounded-full overflow-hidden"
                   aria-hidden="true"
                 >
@@ -216,8 +279,7 @@ export default function AboutSection() {
                 <ol className="space-y-5">
                   {EDUCATION_TIMELINE.map((item, index) => {
                     const HighlightIcon = item.highlightIcon;
-                    const isHovered = hoveredEduId === item.id;
-                    const isActiveNode = item.isFeatured || isHovered;
+                    const isActiveNode = item.isFeatured || reachedNodes[index];
 
                     return (
                       <motion.li
@@ -233,11 +295,13 @@ export default function AboutSection() {
                           ease: EASE_OUT_EXPO,
                         }}
                         className="relative"
-                        onMouseEnter={() => setHoveredEduId(item.id)}
-                        onMouseLeave={() => setHoveredEduId(null)}
+                        onAnimationComplete={measureNodeProgress}
                       >
                         {/* Timeline Node */}
                         <span
+                          ref={(node) => {
+                            timelineNodeRefs.current[index] = node;
+                          }}
                           className={`absolute -left-8 sm:-left-10 top-6 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#F7F5F0] border-2 flex items-center justify-center z-10 shadow-[0_0_0_4px_#F7F5F0] transition-all duration-300 ${
                             isActiveNode
                               ? 'border-[#F47745] scale-105'
