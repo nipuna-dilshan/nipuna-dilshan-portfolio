@@ -293,7 +293,7 @@ export default function ContactSection() {
           {/* Minimal Copyright Footer */}
           <footer className="pt-8 border-t border-[#22252C] flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4 text-xs text-[#85878C]">
             <p>
-              © 2026 Nipuna Dilshan. All rights reserved.
+              © 2027 Nipuna Dilshan. All rights reserved.
             </p>
             <div className="flex items-center gap-5">
               <a
